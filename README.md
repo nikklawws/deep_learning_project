@@ -1,8 +1,11 @@
 # Deep Learning Project - "There's layers to this"
 
-## Names: Filip Gawrylczyk, Alice Školoudíková, Nicușor Simionescu
+## Filip Gawrylczyk, Alice Školoudíková, Nicușor Simionescu
 
-The project's focus is creating a retrieval system for texts and images and replication of results by Liu et al. (2023) with a twist - the dataset. We used a subset of English language Wikipedia articles dataset (Burns et al. (2023).
+## Main Idea
+
+The project's focus is creating and testing a retrieval system for texts and images using a part of a dataset including English language Wikipedia articles (Burns et al., 2023). It also aims to replicate the paper by Liu et al. (2023) with the Wikipedia dataset, instead of the original dataset. These results served as a benchmark for our system's performance. 
+
 
 ## References
 
