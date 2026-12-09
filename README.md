@@ -4,7 +4,14 @@
 
 ## Main Idea
 
-The project's focus is creating and testing a retrieval system for texts and images using a part of a dataset including English language Wikipedia articles (Burns et al., 2023). It also aims to replicate the paper by Liu et al. (2023) with the Wikipedia dataset, instead of the original dataset. These results served as a benchmark for our system's performance. 
+The project's focus is creating and testing a retrieval system for texts and images using a part of a dataset which includes English language Wikipedia articles (Burns et al., 2023). It also aims to replicate the paper by Liu et al. (2023) with the Wikipedia dataset, instead of the original dataset. These results served as a benchmark for our system's performance.
+
+## Replication
+
+The paper by Liu et al. (2023) introduced UniVL-DR, an AI model retrieval model for relevant text and images. Back then retrieval systems searched for images and texts separately in different mathematical spaces, using different embeddings, and combined the results afterward. UniVL-DR instead uses CLIP to convert queries, texts and images into numerical representations carrying meaning called embeddings within a shared mathematical space. It then uses cosine similarity to measure relevance and rank the results.
+
+The paper used two additional new techniques. The first is **modality-balanced hard negative training**, which trains the model using equal numbers of seemingly relevant but incorrect text and image documents, preventing it from favoring one modality. The second is **image verbalization**, which uses VinVL to generate additional captions or questions about images, helping the model understand their visual content through language.
+
 
 
 ## References
