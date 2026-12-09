@@ -45,8 +45,6 @@ Additionally the BM25 model, and the BGE model were used to compare with our own
 
 Model performance was evaluated using MRR@3, and MRR@10 (how high the relevant result appears in the ranking within the first @K results), and HIT@1 (binary metric measuring whether the relevant result appears in @K first results, HIT@1 is equal to MRR@1, so it can also be thought of as such). These metrics are different than the ones used in the paper (Liu et al., 2023). The NDCG and Recall metrics used in the article (Liu et al., 2023) were not useful to us, since any query or image has only one correct result in our dataset. The smaller number of articles searched through (MRR@3 and MRR@10, instead of MRR@20) is due to the fact we tried to create a retrieval system for Wikipedia articles - generally users of the internet are more likely to only be willing to check the first couple of searches, before clicking on one of them, and therefore the results are more relevant in practice for Wikipedia users. MRR was paired with HIT@1 metric, in order to find out accuracy of the first result.
 
-## Search Speed Comparison
-
 We also wanted to improve the speed of a Wikipedia search. In order to compare it with our model, we used a Wikipedia API. Currently, Wikipedia only allows text searches, and therefore we compared the speed only to our model's text-only searches.
 
 ## Proposed Model
