@@ -4,29 +4,29 @@
 
 ## Summary
 
-The project's focus is creating and testing a new retrieval system for texts and images using a part of a dataset which includes English language Wikipedia articles (Burns et al., 2023). It also aims to replicate the paper by Liu et al. (2023) with the Wikipedia dataset, instead of the original dataset. The results from the paper served as a benchmark for our system's performance.
+The project's focus is creating and testing a new retrieval system for texts and images using a part of a dataset which includes English language Wikipedia articles (Burns et al., 2023). It also aims to replicate the paper by Liu et al. (2023) with the original dataset and test its UniVL-DR model with the Wikipedia dataset and compare it to our model.
 
 ## Data
 
 ### Dataset
 
-We used a Wikipedia dataset (Burns et al., 2023), which contains 2 million English Wikipedia articles, with all their text and images. We used a randomized subset of 50,000 articles and their corresponding images, due to computational constraints. 
+We used a Wikipedia dataset (Burns et al., 2023), which contains 2 million English Wikipedia articles, with all their text and images. We used a randomized subset of 9,894 articles and images from these articles (28,542 images in total) due to computational constraints. 
 
 ### Test Set Creation and Generation
 
-With copilot, we generated 2500 text queries - short sentences or questions, which then one Wikipedia article should have an answer inside of.
+With copilot, we generated 1000 text queries - short sentences or questions, which then one Wikipedia article should have an answer inside of.
 
-We generated 2500 text queries, with typos - random writing mistakes, in order for the model to learn to correctly answer queries with common human typing mistakes.
+We generated 1000 text queries, with typos - random writing mistakes, in order for the model to learn to correctly answer queries with common human typing mistakes.
 
-We selected 2500 random images from the dataset - each one should be inside of one of the Wikipedia articles.
+We selected 1000 random images from the dataset - each one should be inside of one of the Wikipedia articles.
 
-We randomly disturbed 8000 random images from the dataset, changing them with random data corruption techniques: rotation, mirroring, flipping, cropping, scaling, greyscale, salt and pepper corruption. Out of these 2000 images were disturbed with 1 technique, 2000 with 2 techniques, another 2000 with 3 techniques and 2000 with 4 or more techniques. The relevant answer to these images should be the article that contains the image. These images were generated in order to test whether the models learned to understand what the images contain, instead of only memorizing images.
+We randomly disturbed 2000 random images from the dataset, changing them with random data corruption techniques: rotation, mirroring, flipping, cropping, scaling, greyscale, salt and pepper corruption. Out of these 500 images were disturbed with 1 technique, 500 with 2 techniques, another 500 with 3 techniques and 500 with 4 or more techniques. The relevant answer to these images should be the article that contains the image. These images were generated in order to test whether the models learned to understand what the images contain, instead of only memorizing images.
 
-We generated 2500 sets of queries with selected images from the same articles. This was done in order to find out a benchmark for a combined search of a query and an image at once.
+We generated 1000 sets of text queries with selected images from the same articles. This was done in order to find out a benchmark for a combined search of a query and an image at once.
 
-We generated 2500 sets of queries with selected images from the same articles. A typo was added to each query and each image was randomly disturbed with 2 techniques. This was done to see the performance of combined text-image searches with imperfections to find out how impartial the model is to them.
+We generated 1000 sets of queries with selected images from the same articles. A typo was added to each query and each image was randomly disturbed with 2 techniques. This was done to see the performance of combined text-image searches with imperfections to find out how impartial the model is to them.
 
-## Liu et al.'s (2023) UniVL-DR
+## Liu et al. (2023) Replication
 
 ### Short Article Summary
 
@@ -36,10 +36,12 @@ The paper used two new additional techniques. The first is **modality-balanced h
 
 In the original paper, the UniVL-DR model seemed to be a huge success. On the WebQA dataset, the newly proposed model outperformed the baseline model - CLIP-DPR, as well as all other models tested, such as BM25, BERT-DPR, and VinVL-DPR.
 
+The replication process involved using the original source code available on GitHub.
 
-### Replication and Evaluation
 
-The replication process involved using the original source code available on GitHub and the Wikipedia dataset (Burns et al., 2023), instead of the WebQA dataset the paper used. We fine-tuned CLIP to establish the CLIP-DPR baseline, and we tweaked the UniVL-DR model for the specific dataset. 
+## Evaluation
+
+The evaluation process involved using the Wikipedia dataset (Burns et al., 2023). We fine-tuned CLIP to establish the CLIP-DPR baseline, and we tweaked the UniVL-DR model for the specific dataset. 
 
 Additionally the BM25 model, and the BGE model were used to compare with our own model.
 
