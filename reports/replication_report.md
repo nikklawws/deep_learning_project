@@ -50,21 +50,21 @@ In the wiki\_eval.ipynb notebook we applied the replicated UniVL-DR model to all
 
 In the univldr\_wiki\_finetune.ipynb notebook we fine-tuned the UniVL-DR model on our queries. First, we split the 1800 queries randomly into 60% training, 10% validation and 30% test data within each of the 10 query types so the proportion of the corrupted data was the same in every split. Because the original training loop was made for only text queries, we had to again adjust it to our use case by using the model's image encoder and the same CLIP image preprocessing to create queries with image embeddings and for text + image sum of their embeddings as was done before. We kept the same loss function, optimiser and learning rate setting (learning rate 5e-6, batch size 64, at most 20 epochs, and early stopping after five epochs without improvement) as in the paper. Also as in the original paper, in the second stage each query received hard negatives which were taken from the top 100 results of the first non-fine-tuned run of UniVL-DR model, with one wrong text and one wrong image per query. The correct answers of the other questions in the same batch served as additional in-batch negatives. An article can have multiple images so for each query the two of the highest ranked images by the non-fine-tuned model were used as correct answers, and the loss used the better of the two. After every epoch, the model was scored on the validation queries and a new version was kept only if its MRR@10 was higher than that of every earlier version, including the non-fine-tuned model. The results of the fine-tuned model are presented in Table 2 and the differences in performance between the fine-tuned and non-fine-tuned model are presented in Table 3. 
 
-**Table 2:** Performance of fine-tuned UniVL-DR on Wikipedia dataset
+**Table 2:** Fine-tuned UniVL-DR on the 540 test questions
 
 | Condition | Questions | HIT@1 | HIT@3 | HIT@5 | HIT@10 | MRR@3 | MRR@5 | MRR@10 |
 | ----- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Text | 100 | 66.00 | 73.00 | 76.00 | 80.00 | 68.83 | 69.53 | 70.04 |
-| Text with typos | 100 | 45.00 | 56.00 | 62.00 | 65.00 | 50.17 | 51.42 | 51.89 |
-| Image | 300 | 97.33 | 99.33 | 99.33 | 99.67 | 98.22 | 98.22 | 98.26 |
-| Image, corruption 1 | 300 | 76.33 | 83.00 | 85.67 | 90.00 | 79.33 | 79.92 | 80.51 |
-| Image, corruption 2 | 300 | 57.67 | 70.33 | 73.67 | 77.00 | 63.17 | 63.92 | 64.39 |
-| Image, corruption 3 | 300 | 45.00 | 54.67 | 59.67 | 67.00 | 49.00 | 50.17 | 51.14 |
-| Text + image | 100 | 99.00 | 100.00 | 100.00 | 100.00 | 99.33 | 99.33 | 99.33 |
-| Text with typos + image | 100 | 98.00 | 99.00 | 99.00 | 100.00 | 98.50 | 98.50 | 98.67 |
-| Text + corrupted image | 100 | 73.00 | 80.00 | 82.00 | 86.00 | 76.00 | 76.50 | 77.06 |
-| Text with typos + corrupted image | 100 | 80.00 | 84.00 | 85.00 | 89.00 | 81.83 | 82.08 | 82.62 |
-| **All** | **1,800** | **71.67** | **78.56** | **81.06** | **84.50** | **74.66** | **75.22** | **75.69** |
+| Text | 30 | 83.33 | 90.00 | 90.00 | 93.33 | 86.11 | 86.11 | 86.67 |
+| Text with typos | 30 | 50.00 | 66.67 | 76.67 | 83.33 | 58.33 | 60.50 | 61.43 |
+| Image | 90 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 |
+| Image, corruption 1 | 90 | 86.67 | 93.33 | 93.33 | 93.33 | 89.63 | 89.63 | 89.63 |
+| Image, corruption 2 | 90 | 76.67 | 80.00 | 82.22 | 85.56 | 78.33 | 78.89 | 79.37 |
+| Image, corruption 3 | 90 | 58.89 | 68.89 | 78.89 | 78.89 | 63.70 | 66.04 | 66.04 |
+| Text + image | 30 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 | 100.00 |
+| Text with typos + image | 30 | 96.67 | 100.00 | 100.00 | 100.00 | 98.33 | 98.33 | 98.33 |
+| Text + corrupted image | 30 | 90.00 | 90.00 | 90.00 | 93.33 | 90.00 | 90.00 | 90.56 |
+| Text with typos + corrupted image | 30 | 90.00 | 93.33 | 93.33 | 93.33 | 91.67 | 91.67 | 91.67 |
+| **All** | **540** | **82.04** | **87.04** | **89.63** | **90.93** | **84.41** | **85.02** | **85.21** |
 
 **Table 3:** Improvement in performance of fine-tuned UniVL-DR compared to the original model
 
